@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seu Nome - Fotografia Profissional Minimalista</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+    .image-hover:hover {
+      transform: scale(1.05);
+      transition: transform 0.3s ease;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      max-width: 90%;
+      max-height: 90%;
+    }
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: #fff;
+      font-size: 30px;
+      cursor: pointer;
+    }
+    /* Cursor pointer for editable images */
+    .editable-image {
+      cursor: pointer;
+    }
+    /* Social links style */
+    .social-link {
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    .social-link:hover {
+      color: #000;
+    }
+    /* Hero background container */
+    #heroBackground {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      background-image: url('https://placehold.co/1920x1080?text=Imagem+Hero');
+      background-size: cover;
+      background-position: center;
+      cursor: pointer;
+    }
+    #heroOverlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 1rem;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- Navegação -->
+  <nav class="bg-white shadow-sm fixed w-full z-10">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-light cursor-text" contenteditable="true" aria-label="Editar nome do estúdio">Seu Nome</h1>
+      <ul class="flex space-x-6">
+        <li><a href="#hero" class="text-gray-700 hover:text-black transition">Início</a></li>
+        <li><a href="#sobre" class="text-gray-700 hover:text-black transition">Sobre</a></li>
+        <li><a href="#portfolio" class="text-gray-700 hover:text-black transition">Portfólio</a></li>
+        <li><a href="#orcamento" class="text-gray-700 hover:text-black transition">Orçamento</a></li>
+        <li><a href="#contato" class="text-gray-700 hover:text-black transition">Contato</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero com background editável -->
+  <section id="hero" class="pt-20">
+    <div id="heroBackground" title="Clique para alterar a imagem de fundo" onclick="triggerUpload('heroBackground')">
+      <div id="heroOverlay">
+        <h2 class="text-white text-5xl md:text-7xl font-light mb-4" contenteditable="true" aria-label="Editar título principal">Fotografia Profissional</h2>
+        <p class="text-white text-lg md:text-xl font-light max-w-2xl" contenteditable="true" aria-label="Editar subtítulo">
+          Capturando momentos essenciais com elegância mínima.
+        </p>
+        <a href="#portfolio" class="mt-6 inline-block px-8 py-3 bg-white text-black uppercase text-sm tracking-wide hover:bg-gray-100 transition">Ver Portfólio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section id="sobre" class="py-20 px-6 md:px-12 bg-white">
+    <div class="container mx-auto max-w-4xl text-center">
+      <h3 class="text-4xl font-light mb-8" contenteditable="true" aria-label="Editar título da seção Sobre">Sobre</h3>
+      <p class="text-lg leading-relaxed font-light mb-10" contenteditable="true" aria-label="Editar texto da seção Sobre">
+        Aqui você pode escrever sobre sua trajetória, estilo fotográfico e o que te diferencia no mercado.
+      </p>
+      <img 
+        src="https://placehold.co/800x600?text=Foto+do+Estúdio" 
+        alt="Foto do estúdio ou do fotógrafo" 
+        class="mx-auto w-full max-w-lg image-hover editable-image" 
+        id="sobreImage"
+        title="Clique para editar a imagem"
+        onclick="triggerUpload('sobreImage')"
+      />
+    </div>
+  </section>
+
+  <!-- Portfólio -->
+  <section id="portfolio" class="py-20 px-6 md:px-12">
+    <div class="container mx-auto text-center">
+      <h3 class="text-4xl font-light mb-12" contenteditable="true" aria-label="Editar título da seção Portfólio">Portfólio</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 10 imagens editáveis -->
+        <div class="portfolio-item">
+          <img 
+            src="https://placehold.co/600x800?text=Foto+1" 
+            alt="Descrição da foto 1" 
+            class="w-full h-64 object-cover cursor-pointer image-hover editable-image" 
+            id="portfolioImage1"
+            title="Clique para editar a imagem"
+            onclick="triggerUpload('portfolioImage1')"
+          />
+        </div>
+        <div class="portfolio-item">
+          <img 
+            src="https://placehold.co/600x800?text=Foto+2" 
+            alt="Descrição da foto 2" 
+            class="w-full h-64 object-cover cursor-pointer image-hover editable-image" 
+            id="portfolioImage2"
+            title="Clique para editar a imagem"
+            onclick="triggerUpload('portfolioImage2')"
+          />
+        </div>
+        <div class="portfolio-item">
+          <img 
+            src="https://placehold.co/600x800?text=Foto+3" 
+            alt="Descrição da foto 3" 
+            class="w-full h-64 object-cover cursor-pointer image-hover editable-image" 
+            id="portfolioImage3"
+            title="Clique para editar a imagem"
+            onclick="triggerUpload('portfolioImage3')"
+          />
+        </div>
+        <div class="portfolio-item">
+          <img 
+            src="https://placehold.co/600x800?text=Foto+4" 
+            alt="Descrição da foto 4" 
+            class="w-full h-64 object-cover cursor-pointer image-hover editable-image" 
+            id="portfolioImage4"
+            title="Clique para editar a imagem"
+            onclick="triggerUpload('portfolioImage4')"
+          />
+        </div>
+        <div class="portfolio-item">
+          <img 
+            src="https://placehold.co/600x800?text=Foto+5" 
+            alt="Descrição da foto 5" 
+            class="w-full h-64 object-cover cursor-pointer image-hover editable-image" 
+            id="portfolioImage5"
+            title="Clique para editar a imagem"
+            onclick="triggerUpload('portfolioImage5')"
+          />
+        </div>
+        <div class="portfolio-item">
+          <img 
+            src="https://placehold.co/600x800?text=Foto+6" 
+            alt="Descrição da foto 6" 
+            class="w-full h-64 object-cover cursor-pointer image-hover editable-image" 
+            id="portfolioImage6"
+            title="Clique para editar a imagem"
+            onclick="triggerUpload('portfolioImage6')"
+          />
+        </div>
+        <div class="portfolio-item">
+          <img 
+            src="https://placehold.co/600x800?text=Foto+7" 
+            alt="Descrição da foto 7" 
+            class="w-full h-64 object-cover cursor-pointer image-hover editable-image" 
+            id="portfolioImage7"
+            title="Clique para editar a imagem"
+            onclick="triggerUpload('portfolioImage7')"
+          />
+        </div>
+        <div class="portfolio-item">
+          <img 
+            src="https://placehold.co/600x800?text=Foto+8" 
+            alt="Descrição da foto 8" 
+            class="w-full h-64 object-cover cursor-pointer image-hover editable-image" 
+            id="portfolioImage8"
+            title="Clique para editar a imagem"
+            onclick="triggerUpload('portfolioImage8')"
+          />
+        </div>
+        <div class="portfolio-item">
+          <img 
+            src="https://placehold.co/600x800?text=Foto+9" 
+            alt="Descrição da foto 9" 
+            class="w-full h-64 object-cover cursor-pointer image-hover editable-image" 
+            id="portfolioImage9"
+            title="Clique para editar a imagem"
+            onclick="triggerUpload('portfolioImage9')"
+          />
+        </div>
+        <div class="portfolio-item">
+          <img 
+            src="https://placehold.co/600x800?text=Foto+10" 
+            alt="Descrição da foto 10" 
+            class="w-full h-64 object-cover cursor-pointer image-hover editable-image" 
+            id="portfolioImage10"
+            title="Clique para editar a imagem"
+            onclick="triggerUpload('portfolioImage10')"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Orçamento -->
+  <section id="orcamento" class="py-20 px-6 md:px-12 bg-white">
+    <div class="container mx-auto max-w-2xl">
+      <h3 class="text-4xl font-light mb-8 text-center" contenteditable="true" aria-label="Editar título da seção Orçamento">Solicite um Orçamento</h3>
+      <p class="text-center mb-10 font-light" contenteditable="true" aria-label="Editar texto da seção Orçamento">
+        Preencha o formulário abaixo com as informações do seu projeto e entraremos em contato com um orçamento personalizado.
+      </p>
+      <form id="formOrcamento" class="space-y-6" onsubmit="handleOrcamentoSubmit(event)">
+        <input type="text" name="nome" placeholder="Seu Nome" class="w-full p-3 border border-gray-300 bg-transparent focus:outline-none focus:border-black transition" required />
+        <input type="email" name="email" placeholder="Seu Email" class="w-full p-3 border border-gray-300 bg-transparent focus:outline-none focus:border-black transition" required />
+        <input type="tel" name="telefone" placeholder="Seu Telefone" class="w-full p-3 border border-gray-300 bg-transparent focus:outline-none focus:border-black transition" />
+        <textarea name="detalhes" rows="5" placeholder="Detalhes do projeto" class="w-full p-3 border border-gray-300 bg-transparent focus:outline-none focus:border-black transition" required></textarea>
+        <button type="submit" class="w-full px-8 py-3 bg-black text-white uppercase text-sm tracking-wide hover:bg-gray-800 transition">Enviar Orçamento</button>
+      </form>
+      <p id="msgOrcamento" class="mt-6 text-center text-sm font-light text-green-600 hidden"></p>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato" class="py-20 px-6 md:px-12 bg-white">
+    <div class="container mx-auto max-w-2xl text-center">
+      <h3 class="text-4xl font-light mb-8" contenteditable="true" aria-label="Editar título da seção Contato">Entre em Contato</h3>
+      <p class="mb-4 font-light">
+        <strong>Telefone:</strong> <a href="tel:+5514998799776" class="text-black hover:underline">+55 14 99879-9776</a>
+      </p>
+      <p class="mb-6 font-light">
+        <strong>Redes Sociais:</strong> 
+        <a href="https://instagram.com/lewisfotografo" target="_blank" rel="noopener" class="social-link">@lewisfotografo</a>
+      </p>
+      <form class="space-y-6" onsubmit="alert('Formulário enviado!'); return false;">
+        <input type="text" name="nome" placeholder="Seu Nome" class="w-full p-3 border border-gray-300 bg-transparent focus:outline-none focus:border-black transition" required />
+        <input type="email" name="email" placeholder="Seu Email" class="w-full p-3 border border-gray-300 bg-transparent focus:outline-none focus:border-black transition" required />
+        <textarea name="mensagem" rows="5" placeholder="Sua Mensagem" class="w-full p-3 border border-gray-300 bg-transparent focus:outline-none focus:border-black transition" required></textarea>
+        <button type="submit" class="w-full px-8 py-3 bg-black text-white uppercase text-sm tracking-wide hover:bg-gray-800 transition">Enviar</button>
+      </form>
+      <p class="mt-6 text-center text-sm font-light" contenteditable="true" aria-label="Editar texto de rodapé do contato">
+        Esperamos ansiosamente por sua história.
+      </p>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="py-10 px-6 md:px-12 text-center bg-gray-50">
+    <p class="font-light" contenteditable="true" aria-label="Editar texto do rodapé">
+      © 2024 Seu Nome. Todos os direitos reservados. | Contato: <a href="tel:+5514998799776" class="text-black hover:underline">+55 14 99879-9776</a> | Redes: <a href="https://instagram.com/lewisfotografo" target="_blank" rel="noopener" class="social-link">@lewisfotografo</a>
+    </p>
+  </footer>
+
+  <!-- Modal para imagens -->
+  <div id="myModal" class="modal" onclick="closeModal()">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img id="modalImg" class="modal-content" alt="Imagem ampliada" />
+    <div id="caption" class="text-white mt-4 text-center"></div>
+  </div>
+
+  <input type="file" id="uploadBtn" accept="image/*" style="display:none" onchange="handleImageUpload(event)" />
+
+  <script>
+    // Abrir modal com imagem clicada (clique com shift para abrir modal)
+    function openModal(src, alt) {
+      const modal = document.getElementById('myModal');
+      const modalImg = document.getElementById('modalImg');
+      const caption = document.getElementById('caption');
+      modal.style.display = 'flex';
+      modalImg.src = src;
+      caption.textContent = alt;
+    }
+    // Fechar modal
+    function closeModal() {
+      document.getElementById('myModal').style.display = 'none';
+    }
+    // Scroll suave para links internos
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(anchor.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Função para editar imagem ao clicar (abre seletor de arquivo)
+    let currentImageId = null;
+    function triggerUpload(imageId) {
+      currentImageId = imageId;
+      const uploadInput = document.getElementById('uploadBtn');
+      uploadInput.value = null; // reset
+      uploadInput.click();
+    }
+
+    // Manipula o upload e atualiza a imagem ou background
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        alert('Por favor, selecione um arquivo de imagem válido.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        if (!currentImageId) return;
+        if (currentImageId === 'heroBackground') {
+          // Atualiza background do hero
+          const heroBg = document.getElementById('heroBackground');
+          heroBg.style.backgroundImage = `url('${e.target.result}')`;
+        } else {
+          // Atualiza src da imagem
+          const img = document.getElementById(currentImageId);
+          if (img) img.src = e.target.result;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Função para simular envio do formulário de orçamento
+    function handleOrcamentoSubmit(event) {
+      event.preventDefault();
+      const form = event.target;
+      const msg = document.getElementById('msgOrcamento');
+      // Aqui você pode integrar com backend ou serviço de email
+      msg.textContent = 'Obrigado pelo seu contato! Em breve entraremos em contato com o orçamento.';
+      msg.classList.remove('hidden');
+      form.reset();
+      // Opcional: esconder mensagem após alguns segundos
+      setTimeout(() => {
+        msg.classList.add('hidden');
+      }, 8000);
+    }
+  </script>
+
+</body>
+</html>
